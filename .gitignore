@@ -16,6 +16,6 @@ __pycache__/
 results/latest/
 
 .venv-dashboard/
-experimental_pipeline/diagnostics/matplotlib_cache/
+experiments/diagnostics/matplotlib_cache/
 /outputs/
 *.sqlite

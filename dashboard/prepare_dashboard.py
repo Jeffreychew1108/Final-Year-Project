@@ -23,7 +23,7 @@ try:
 except ImportError:
     from combined_cache import add_combined_rules
 
-from implemented_pipeline.combined_v3 import MODEL_KEY, MODEL_NAME, POLICY
+from src.combined_v3 import MODEL_KEY, MODEL_NAME, POLICY
 
 OUTPUTS = WORKSPACE / "outputs"
 DATA = OUTPUTS / "metropt3_preprocessing"
@@ -45,10 +45,12 @@ def sha256(path):
 def verify_hashes(expected):
     for name, signed in expected.items():
         path = WORKSPACE / name
+        if name.startswith("implemented_pipeline/"):  # caches built before the folder was renamed
+            path = WORKSPACE / "src" / name.split("/", 1)[1]
         if name in {"results/final_comparison/settings.json", "results/final_comparison/autoencoder.keras",
                     "implemented_pipeline/settings.json", "implemented_pipeline/autoencoder.keras",
                     "implemented_pipeline/isolation_forest.joblib"}:
-            path = WORKSPACE / "implemented_pipeline/artifacts" / path.name
+            path = WORKSPACE / "models" / path.name
         if sha256(path) != signed:
             raise ValueError(f"Frozen source changed: {name}")
 
@@ -179,7 +181,7 @@ def write_cache(frames, manifest, db=DEFAULT_DB):
 def cache_manifest(manifest):
     """Record the active rule and the source used to produce its scores."""
     sources = dict(manifest["source_sha256"])
-    for name in ("implemented_pipeline/combined_v3.py", "dashboard/combined_cache.py",
+    for name in ("src/combined_v3.py", "dashboard/combined_cache.py",
                  "dashboard/model_selection.json", "results/final_comparison/detection_timing.csv",
                  "results/final_comparison/model_comparison.csv"):
         sources[name] = sha256(WORKSPACE / name)
@@ -207,11 +209,11 @@ def build_cache(db=DEFAULT_DB):
     import keras
     import torch
     import joblib
-    from implemented_pipeline.preprocess_metropt3 import read_split
-    from implemented_pipeline.detector import score_split
+    from src.preprocess_metropt3 import read_split
+    from src.detector import score_split
 
     torch.set_num_threads(1)
-    model_dir = WORKSPACE / "implemented_pipeline/artifacts"
+    model_dir = WORKSPACE / "models"
     settings_path = model_dir / "settings.json"
     weights = model_dir / "autoencoder.keras"
     forest_path = model_dir / "isolation_forest.joblib"

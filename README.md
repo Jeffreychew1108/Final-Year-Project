@@ -1,64 +1,64 @@
-# Railway air compressor monitoring
+# Railway Air Compressor Anomaly Detection (MetroPT-3)
 
-This project uses pressure, motor current, oil temperature and valve signals from a Porto Metro air production unit to investigate abnormal compressor behaviour. The dashboard answers two questions: when did the compressor raise an alert, and how did its readings compare with earlier operation in the same state?
+A system that monitors the air production unit of a Porto Metro train and flags abnormal compressor behaviour. It uses pressure, motor current, oil temperature and valve signals from the MetroPT-3 dataset and combines two unsupervised models:
 
-## Model folders
+- an **Isolation Forest (IF)**, which scores how unusual the current compressor cycle looks, and
+- a **Denoising Autoencoder (DAE)**, which scores how badly it can reconstruct the current sensor readings.
 
-Open the three files below to inspect the exact models used in the final comparison.
+An alert is raised only when both models agree, plus a few rules that cut false alarms. The alerts are shown in a Streamlit dashboard where a maintenance engineer can review each alert episode and export the evidence.
 
-| Final model | Code | Saved model or parameters |
-|---|---|---|
-| Fixed Threshold | [fixed_threshold.py](implemented_pipeline/fixed_threshold.py) | [Sensor means, scales and k = 5.25](implemented_pipeline/artifacts/fixed_threshold.json) |
-| Isolation Forest | [isolation_forest.py](implemented_pipeline/isolation_forest.py) | [500-tree forest](implemented_pipeline/artifacts/isolation_forest.joblib) |
-| Denoising Autoencoder | [denoising_autoencoder.py](implemented_pipeline/denoising_autoencoder.py) | [Trained network](implemented_pipeline/artifacts/autoencoder.keras) and [training scaler](implemented_pipeline/artifacts/sensor_scaler.json) |
+## How it works
 
-[detector.py](implemented_pipeline/detector.py) supplies the component scores. [combined_v3.py](implemented_pipeline/combined_v3.py) applies the selected alert rule. The fixed threshold is the statistical comparison model. [experimental_pipeline/](experimental_pipeline/) contains the tuning versions, study protocols and diagnostic scripts. Local `outputs/` holds generated data and the dashboard cache.
+```
+raw sensor readings (1 every 10 s)
+   ─► preprocessing: clean, mark compressor cycles, chronological split
+   ─► Isolation Forest  ─► IF ratio  (score / cutoff)
+   ─► Denoising Autoencoder ─► DAE ratio (smoothed reconstruction error / cutoff)
+   ─► Combined V3 rule
+        both agree (IF > 1 and DAE > 1.02), and at least one of:
+          • IF ≥ 1.12
+          • oil share of DAE error over the last 30 min ≤ 40%
+          • agreement for ≥ 60 s while oil temperature reached 81.55 °C in the last hour
+   ─► alert episodes ─► dashboard and CSV / PDF export
+```
 
-## Training the selected models
+A fixed-threshold rule (largest sensor Z-score above k = 5.25) is kept as the statistical baseline.
 
-The [training folder](implemented_pipeline/training/) contains the source used to fit or select the retained configurations. The scoring files above load the resulting models and settings.
+## Results
 
-| Model | Selected configuration | Training and selection |
-|---|---|---|
-| Fixed Threshold | Validation-selected k = 5.25 | [Fit the training statistics and select k](implemented_pipeline/training/fixed_threshold_baseline.py) |
-| Isolation Forest | IF v6 candidate `sensor_statistics20_samples256`, seed 42 | [Train the candidate forests](implemented_pipeline/training/run_if_precision_ablation.py) and [freeze the validation choice](implemented_pipeline/training/evaluate_if_precision_final.py) |
-| Denoising Autoencoder | DAE v1 network `a3_n0.1_lr0.001`, seed 42, with the retained 30-minute score smoothing | [Build and train the network](implemented_pipeline/training/denoising_autoencoder.py) |
+Test period (1 June – 1 September 2020), 660,116 readings, compared with the reported failure windows:
 
-The IF training script includes the feature-subset candidates compared in v6. Its existing study protocol and intermediate inputs are documented with the [IF tuning study](experimental_pipeline/studies/metropt3_if_tuning/). The older version links also lead to the training folder where the fitted configuration was retained.
+| Detector | Precision | Recall | F1 | AP | False alert episodes |
+|---|---:|---:|---:|---:|---:|
+| Fixed threshold (baseline) | 82.67% | 90.93% | 86.60% | 0.785 | 1,038 |
+| Isolation Forest | 68.16% | 99.62% | 80.94% | 0.659 | 448 |
+| Denoising Autoencoder | 82.26% | 99.78% | 90.18% | 0.711 | 23 |
+| Combined V1 | 91.85% | 99.58% | 95.56% | 0.858 | 29 |
+| Combined V2 | 96.31% | 91.33% | 93.76% | 0.923 | 5 |
+| **Combined V3 (final)** | **96.35%** | **99.58%** | **97.94%** | **0.927** | 8 |
 
-## Where to start
+Combined V3 detects both test failures: 7 minutes into the June window and from the first reading of the July window. V2 detected only 22 of the 1,622 July failure readings; V3 detects 1,585. Full tables: [model_comparison.csv](results/final_comparison/model_comparison.csv) and [detection_timing.csv](results/final_comparison/detection_timing.csv).
 
-| To understand | Open |
-|---|---|
-| How raw readings become training, validation and test data | [Preprocessing notebook](notebooks/MetroPT3_Preprocessing.ipynb) and [its Python implementation](implemented_pipeline/preprocess_metropt3.py) |
-| How each detector works | [Fixed threshold](notebooks/MetroPT3_Fixed_Threshold_Baseline.ipynb), [Isolation Forest](notebooks/IF_tune_version1.ipynb) and [denoising autoencoder](notebooks/DAE_tune_version1.ipynb) |
-| What raises a dashboard alert | [Final IF + DAE scoring rule](implemented_pipeline/combined_v3.py) and [retained settings](implemented_pipeline/artifacts/settings.json) |
-| How V3 addresses the July coverage loss | [Exploratory filter study](experimental_pipeline/combined_v3/README.md) and [V1–V3 comparison](results/combined_v3/comparison.csv) |
-| When the system raised an alert | [Detector comparison](results/final_comparison/model_comparison.csv) and [timing for each fault](results/final_comparison/detection_timing.csv) |
-| What the maintenance engineer sees | [Dashboard guide](dashboard/README.md) and [Streamlit entry point](dashboard/app.py) |
+The test period was looked at during development (it informed the V3 rule), so these numbers describe a historical replay rather than a fully unseen test.
+
+## Requirements
+
+- Python 3.14 (tested). Model packages are in `requirements.txt`; the dashboard packages are in `dashboard/requirements.txt`. Use two separate environments, because the dashboard needs a newer pandas.
+- The MetroPT-3 CSV, which is not in this repository. Download `MetroPT3(AirCompressor).csv` from the [UCI MetroPT-3 dataset](https://archive.ics.uci.edu/dataset/791/metropt+3+dataset) and place it in `data/`.
+- No GPU needed.
 
 ## Run the dashboard
 
-Download the original `MetroPT3(AirCompressor).csv` from the [UCI MetroPT-3 dataset](https://archive.ics.uci.edu/dataset/791/metropt+3+dataset). Place it in `data/`. From the repository root, create the model environment and prepare the historical readings:
+From the repository root, prepare the data and the dashboard cache:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python implemented_pipeline/preprocess_metropt3.py --output-dir outputs/metropt3_preprocessing
+.venv/bin/python src/preprocess_metropt3.py --output-dir outputs/metropt3_preprocessing
 .venv/bin/python dashboard/prepare_dashboard.py
 ```
 
-The cache builder loads the selected 500-tree Isolation Forest and trained autoencoder from [implemented_pipeline/](implemented_pipeline/). The forest is the fitted estimator from the retained seed-42 feature-subset study (20 inputs, 500 trees). The builder loads the saved training means, scales and selected cutoff for the fixed-threshold baseline. It checks the reconstructed results against the published validation and test comparison, which includes all three combined rules. The raw CSV, processed records and SQLite database stay on your machine.
-
-If you have a V1 or V2 dashboard cache, add V3 from the existing readings and component scores without refitting either model. Run this from the repository root before restarting Streamlit:
-
-```bash
-.venv-dashboard/bin/python dashboard/prepare_dashboard.py --upgrade-v3
-```
-
-To rebuild the cache from the prepared data, run `.venv/bin/python dashboard/prepare_dashboard.py --force`.
-
-Start the interface in its own environment:
+Then start the dashboard in its own environment:
 
 ```bash
 python3 -m venv .venv-dashboard
@@ -67,52 +67,84 @@ python3 -m venv .venv-dashboard
 .venv-dashboard/bin/python -m streamlit run dashboard/app.py
 ```
 
-Open the localhost address printed by Streamlit. The model environment uses Python 3.14 and the versions in `requirements.txt`. The interface uses a different pandas version, so keep the two environments separate.
+Open the localhost address printed by Streamlit. The cache builder loads the saved models from `models/` and checks its results against the published comparison table. Raw data, processed data and the SQLite cache stay in `data/` and `outputs/`, which are not committed.
 
-## Models and results
+If you already have a V1 or V2 cache, add V3 without refitting the models:
 
-The February to mid-April training period precedes both evaluation periods. April and May contain two reported fault windows; June and July contain two more. The table compares alerts with the June–September reference labels. The test period was inspected during development, so the figures describe historical performance.
+```bash
+.venv-dashboard/bin/python dashboard/prepare_dashboard.py --upgrade-v3
+```
 
-| Detector | Precision | Recall | F1 | AP | Alert episodes entirely outside reported windows |
-|---|---:|---:|---:|---:|---:|
-| Fixed threshold | 82.67% | 90.93% | 86.60% | 0.7849 | 1,038 |
-| Isolation Forest | 68.16% | 99.62% | 80.94% | 0.6594 | 448 |
-| Denoising autoencoder | 82.26% | 99.78% | 90.18% | 0.7110 | 23 |
-| Combined v1 (p264) | 91.85% | 99.58% | 95.56% | 0.8579 | 29 |
-| Combined v2 | 96.31% | 91.33% | 93.76% | 0.9225 | **5** |
-| Combined v3 (dashboard) | **96.35%** | **99.58%** | **97.94%** | **0.9272** | 8 |
+The [dashboard guide](dashboard/README.md) explains each page.
 
-The dashboard uses Combined V3. Both detectors must agree (IF ratio above 1 and DAE ratio above 1.02). V2 accepts this agreement if the IF ratio reaches 1.12 or the trailing 30-minute median oil share of reconstruction error is at most 40%. V3 retains those alerts. It also accepts continuous agreement lasting at least 60 seconds if measured oil temperature reached 81.55 °C during the last hour of that same run. A disagreement, recording break over 20 seconds or segment change clears the timer and peak.
+## Tests
 
-V3 kept the same April–May flags as V2 (96.05% precision and 98.88% recall). In July, V3 flagged 1,585 of 1,622 readings inside the reported window, compared with 22 for V2. It was active at the reported start. The later replay includes eight wholly outside-window episodes, up from five with V2. These episodes have uncertain fault status. July informed the choice of V3, so the results describe a historical replay. See the [filter study](experimental_pipeline/combined_v3/README.md) for sensitivity and selection details.
+```bash
+.venv-dashboard/bin/python -m pytest tests
+```
 
-[Validation and test metrics](results/final_comparison/model_comparison.csv) · [Event coverage and timing](results/final_comparison/detection_timing.csv)
+Tests that open the dashboard on real data are skipped or fail until the cache has been built.
 
-## IF and DAE versions
+## Project layout
 
-Open a version to read its code. Versions are numbered separately for each model in study order. A tuning study can compare several configurations. The dashboard uses the retained settings linked above.
+```
+src/              the final system
+  preprocess_metropt3.py    cleaning, cycle detection and chronological split
+  fixed_threshold.py        baseline detector
+  isolation_forest.py       IF features and scoring
+  denoising_autoencoder.py  DAE scoring and smoothing
+  detector.py               runs all three models on a split
+  combined_v2.py, combined_v3.py   combined alert rules (V3 is used by the dashboard)
+  training/                 scripts that trained or selected the final models
+models/           saved models and settings (forest, autoencoder, scaler, cutoffs)
+dashboard/        Streamlit app, cache builder and alert export
+tests/            unit and dashboard tests
+notebooks/        01–04: preprocessing and the three detectors, in order
+experiments/      tuning history: IF versions 1–8, DAE versions 1–5, combined models
+  studies/          full tuning studies with their protocols
+  diagnostics/      stability and seed checks
+  combined_v3/      the study that selected the V3 rule
+scripts/          figure scripts and the script that rebuilds the comparison table
+results/          published metrics, event timings and study results
+```
 
-| Version | Isolation Forest (IF) | Denoising autoencoder (DAE) |
+## Notebooks
+
+| Notebook | Topic |
+|---|---|
+| [01_preprocessing](notebooks/01_preprocessing.ipynb) | Cleaning the raw readings, marking cycles and failure windows, train/validation/test split |
+| [02_fixed_threshold](notebooks/02_fixed_threshold.ipynb) | Z-score baseline and choosing k on validation |
+| [03_isolation_forest](notebooks/03_isolation_forest.ipynb) | First Isolation Forest on complete compressor cycles |
+| [04_denoising_autoencoder](notebooks/04_denoising_autoencoder.ipynb) | First Denoising Autoencoder and its reconstruction errors |
+
+The notebooks read from `data/processed/`, so run 01 first.
+
+## Model versions
+
+Each model was tuned in numbered versions. The final models are IF version 6 and DAE version 1 with 30-minute score smoothing.
+
+| Version | Isolation Forest | Denoising Autoencoder |
 |---|---|---|
-| 1 | [Complete compressor cycles](experimental_pipeline/IF_tune_version1.py) | [Train the reconstruction model](experimental_pipeline/DAE_tune_version1.py) |
-| 2 | [Refined cycle definitions and features](experimental_pipeline/IF_tune_version2.py) | [Compare smoothing windows on its scores](experimental_pipeline/DAE_tune_version2.py) |
-| 3 | [Score the current cycle at each reading](experimental_pipeline/IF_tune_version3.py) | [Search network and noise settings](experimental_pipeline/DAE_tune_version3.py) |
-| 4 | [Compare running-cycle configurations](experimental_pipeline/IF_tune_version4.py) | [Extend the architecture and scoring search](experimental_pipeline/DAE_tune_version4.py) |
-| 5 | [Tune precision and score thresholds](experimental_pipeline/IF_tune_version5.py) | [Compare fixed seed groups](experimental_pipeline/DAE_tune_version5.py) |
-| 6 | [Compare sensor feature subsets](experimental_pipeline/IF_tune_version6.py) | — |
-| 7 | [Compare scoring and alert policies](experimental_pipeline/IF_tune_version7.py) | — |
-| 8 | [Compare sampling and fitting choices](experimental_pipeline/IF_tune_version8.py) | — |
+| 1 | [Complete compressor cycles](experiments/IF_tune_version1.py) | [Train the reconstruction model](experiments/DAE_tune_version1.py) |
+| 2 | [Refined cycle definitions and features](experiments/IF_tune_version2.py) | [Compare smoothing windows](experiments/DAE_tune_version2.py) |
+| 3 | [Score the current cycle at each reading](experiments/IF_tune_version3.py) | [Search network and noise settings](experiments/DAE_tune_version3.py) |
+| 4 | [Compare running-cycle configurations](experiments/IF_tune_version4.py) | [Extend the architecture search](experiments/DAE_tune_version4.py) |
+| 5 | [Tune precision and score thresholds](experiments/IF_tune_version5.py) | [Compare fixed seed groups](experiments/DAE_tune_version5.py) |
+| 6 | [Compare sensor feature subsets](experiments/IF_tune_version6.py) (final) | — |
+| 7 | [Compare scoring and alert policies](experiments/IF_tune_version7.py) | — |
+| 8 | [Compare sampling and fitting choices](experiments/IF_tune_version8.py) | — |
 
-The version entries link to the relevant training or study scripts. Their source files and experiment notes are under [studies](experimental_pipeline/studies/) and [diagnostics](experimental_pipeline/diagnostics/). Launch those studies from the repository root.
+Versions 4 onward are short launchers for the full study scripts in `experiments/studies/` and `experiments/diagnostics/`. Some of those studies need intermediate scores from earlier runs, which are not committed because of their size.
 
-## Reproduce an analysis
+## Evaluation protocol
 
-The [experimental pipeline](experimental_pipeline/) contains the numbered detector studies. The [four notebooks](notebooks/) walk through the original experiments and use `data/processed/` by default. The [percentile-fusion script](experimental_pipeline/combined_model.py) records an earlier combination experiment.
+- **Training:** 1 February – 17 April 2020. Used to fit all models.
+- **Validation:** 18 April – 31 May 2020 (failures 1 and 2). Used for all tuning and threshold choices.
+- **Test:** 1 June – 1 September 2020 (failures 3 and 4). Used to report results.
+- The reported failure windows are the only labels, and they are incomplete, so some alerts outside them may still be real problems.
 
-After preparing the dashboard cache, run the analysis you need from the repository root:
+## Limitations
 
-| Task | Command | Local output |
-|---|---|---|
-| Rebuild the detector comparison | `.venv-dashboard/bin/python analysis/build_final_model_comparison.py` | `results/latest/final_comparison/` |
-
-The [results directory](results/) contains the published comparison tables, event timings and supporting study results. Historical source manifests refer to the paths and revisions used at the time of each experiment. Some searches require intermediate scores and checkpoints from earlier runs. The dashboard setup uses the retained configuration directly.
+- Only one compressor and four reported failures, so the results may not carry over to other trains.
+- The test period informed the V3 rule, so its test scores are optimistic.
+- The system detects failures as they happen. It does not forecast them in advance.

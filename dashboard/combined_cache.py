@@ -12,7 +12,7 @@ except ImportError:
     from dashboard_data import SENSORS
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from implemented_pipeline.combined_v3 import Evidence, MODEL_KEY, Policy, v3_policy
+from src.combined_v3 import Evidence, MODEL_KEY, Policy, v3_policy
 
 
 def add_combined_rules(records):

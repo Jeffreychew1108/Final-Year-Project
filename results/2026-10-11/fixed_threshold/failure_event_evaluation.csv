@@ -1,0 +1,5 @@
+failure,split,start,end,reference_observations,flagged_reference_observations,reference_point_recall,detected_during_window,first_alert_in_window,first_alert_delay_minutes,longest_alert_span_seconds,sustained_60_seconds,pre_window_2h_alert_observations,pre_window_2h_first_alert,pre_window_context_minutes_before_start
+Failure 1,validation,2020-04-18 00:00:00,2020-04-18 23:59:59,8663,8462,0.9767978760244719,True,2020-04-18 00:23:59,23.983333333333334,2825.0,True,0,,
+Failure 2,validation,2020-05-29 23:30:00,2020-05-30 06:00:00,2360,2306,0.9771186440677966,True,2020-05-29 23:30:08,0.13333333333333333,3291.0,True,88,2020-05-29 22:49:49,40.18333333333333
+Failure 3,test,2020-06-05 10:00:00,2020-06-07 14:30:00,17315,17219,0.9944556742708635,True,2020-06-05 10:00:04,0.06666666666666667,79423.0,True,59,2020-06-05 09:50:19,9.683333333333334
+Failure 4,test,2020-07-15 14:30:00,2020-07-15 19:00:00,1622,0,0.0,False,,,0.0,False,2,2020-07-15 12:33:13,116.78333333333333

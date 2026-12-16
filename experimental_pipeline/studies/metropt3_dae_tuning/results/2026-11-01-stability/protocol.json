@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-01",
+  "objective": "Improve standalone DAE Precision while preserving all current smoothed DAE validation performance, consistently across fixed training groups.",
+  "model": "Original seven-sensor DAE, same chronological train/validation/test splits, same training-only scaler and unchanged original Keras training procedure.",
+  "groups": {"primary": [42,0,1], "replicateA": [2,3,4], "replicateB": [5,6,7]},
+  "new_fits": 6,
+  "recipes": ["raw_mse_mean", "normalized_mse_mean", "normalized_mse_median", "normalized_mse_max", "mean_reconstruction_mse", "median_reconstruction_mse", "median_sensor_error_mse", "median_reconstruction_group_max"],
+  "recipe_definitions": {
+    "raw_mse_mean": "Mean across members of each member's seven-sensor MSE.",
+    "normalized_mse_mean": "Divide each member MSE by its own final15%-training-monitor Q95 (floor1e-4), then average members.",
+    "normalized_mse_median": "Median of the three normalized member MSE values.",
+    "normalized_mse_max": "Maximum of the three normalized member MSE values.",
+    "mean_reconstruction_mse": "Average signed residuals across members, square, then mean across sensors.",
+    "median_reconstruction_mse": "Median signed residual across members, square, then mean across sensors.",
+    "median_sensor_error_mse": "Median squared residual across members separately for each sensor, then mean across sensors.",
+    "median_reconstruction_group_max": "Square the member-median signed residual; divide by per-sensor Q95 of this ensemble's own final15% training monitor (floor1e-4); log1p; average first5pressure channels as one group and use oil/current as separate groups; maximum across the3groups."
+  },
+  "numeric_contract": "Cache signed float32 input-minus-reconstruction residuals; convert them to float64 before all new score/calibration arithmetic. Restore all calibration values to float64 at evaluation.",
+  "monitor_calibration": "Only chronological final15% of original training rows. All training rows calibrate final score quantiles.",
+  "median_minutes": [5,15,30,60],
+  "thresholds": "111 fixed training quantiles, exactly the 31 October study grid .900 to .990 step.001, .9905 to .9995 step.0005, .9999. Alert strictly score > cutoff.",
+  "causal_contract": "Aggregate members first, smooth once after aggregation. Trailing right-closed median resets by split, original segment change or gap greater than20seconds. No backfill or whole-event adjustment.",
+  "validation_floors": "Recompute and use archived 30-minute-smoothed DAE seed42 validation metrics/deadlines. Precision strictly improves. Require total TP>=10917, April>=8572, May>=2345, no later first alert, F1/accuracy/specificity/AP/trapezoidal PR area nondecreasing, and total/pure/any outside episode counts nonincreasing.",
+  "selection": "Join all3groups on recipe/window/quantile. Require every group to pass all validation floors. Rank by highest worst-group Precision, then highest mean F1, fewer worst-group outside episodes, shorter window, recipe and higher quantile. Freeze only one setting before any new test parsing.",
+  "fallback": "If no common setting qualifies, retain current DAE and do not evaluate new settings on test. Report validation tradeoffs and failed conditions honestly.",
+  "test_evaluation": "Only if one setting qualifies. Evaluate all3 fixed groups at their own training-calibrated cutoffs, no best-group selection and no further test tuning. Recommend replacement only if all3groups preserve test metrics and improve Precision.",
+  "limitations": "DAE ensemble uses3inferences per observation. Groups reuse the same chronology and labels and are robustness-selection repetitions. Test has been previously examined. A maximum over all possible DAE methods cannot be established by this finite experiment.",
+  "stop": "Six original-architecture fits,32ensemble score/window configurations,111training quantiles and3fixed groups. Stop after this validation/evaluation round."
+}

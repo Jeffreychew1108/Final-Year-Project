@@ -1,0 +1,4 @@
+split,alert_episodes,alert_rows,outside_reference_alert_rows,outside_reference_alert_episodes,calendar_dates_with_outside_reference_observations,outside_reference_episodes_per_observed_calendar_date,sustained_60_second_episodes
+train,990,5592,5592,990,76,13.026315789473685,95
+validation,661,25630,14862,529,42,12.595238095238095,242
+test,1136,20829,3610,1038,91,11.406593406593407,130

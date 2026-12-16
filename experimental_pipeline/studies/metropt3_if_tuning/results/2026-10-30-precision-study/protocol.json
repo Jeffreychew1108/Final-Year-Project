@@ -1,0 +1,286 @@
+{
+  "created_at": "2026-10-30T15:08:02.949285+08:00",
+  "client_experiment_date": "2026-10-30",
+  "configs": [
+    {
+      "id": "raw_s64_f1.0",
+      "representation": "raw",
+      "max_samples": 64,
+      "max_features": 1.0
+    },
+    {
+      "id": "raw_s128_f1.0",
+      "representation": "raw",
+      "max_samples": 128,
+      "max_features": 1.0
+    },
+    {
+      "id": "raw_s512_f0.5",
+      "representation": "raw",
+      "max_samples": 512,
+      "max_features": 0.5
+    },
+    {
+      "id": "raw_s2048_f0.5",
+      "representation": "raw",
+      "max_samples": 2048,
+      "max_features": 0.5
+    },
+    {
+      "id": "quantile_s256_f1.0",
+      "representation": "quantile",
+      "max_samples": 256,
+      "max_features": 1.0
+    },
+    {
+      "id": "quantile_s1024_f0.5",
+      "representation": "quantile",
+      "max_samples": 1024,
+      "max_features": 0.5
+    },
+    {
+      "id": "cycle_balanced_s256_f1.0",
+      "representation": "cycle_balanced",
+      "max_samples": 256,
+      "max_features": 1.0
+    },
+    {
+      "id": "cycle_balanced_s1024_f0.5",
+      "representation": "cycle_balanced",
+      "max_samples": 1024,
+      "max_features": 0.5
+    }
+  ],
+  "temporal_filters": [
+    [
+      0,
+      0.5
+    ],
+    [
+      2,
+      0.5
+    ],
+    [
+      5,
+      0.5
+    ],
+    [
+      10,
+      0.5
+    ],
+    [
+      30,
+      0.5
+    ],
+    [
+      10,
+      0.25
+    ],
+    [
+      30,
+      0.25
+    ],
+    [
+      60,
+      0.25
+    ],
+    [
+      10,
+      0.75
+    ],
+    [
+      30,
+      0.75
+    ],
+    [
+      60,
+      0.75
+    ]
+  ],
+  "trees": 500,
+  "seed": 42,
+  "cycle_gap_seconds": 120,
+  "pool_cap": 16,
+  "quantile_transform": {
+    "n_quantiles": 1000,
+    "output_distribution": "uniform",
+    "subsample": null
+  },
+  "threshold_grid": [
+    0.5,
+    0.51,
+    0.52,
+    0.53,
+    0.54,
+    0.55,
+    0.56,
+    0.57,
+    0.58,
+    0.59,
+    0.6,
+    0.61,
+    0.62,
+    0.63,
+    0.64,
+    0.65,
+    0.66,
+    0.67,
+    0.68,
+    0.69,
+    0.7,
+    0.71,
+    0.72,
+    0.73,
+    0.74,
+    0.75,
+    0.76,
+    0.77,
+    0.78,
+    0.79,
+    0.8,
+    0.81,
+    0.82,
+    0.83,
+    0.84,
+    0.85,
+    0.86,
+    0.87,
+    0.88,
+    0.89,
+    0.9,
+    0.91,
+    0.92,
+    0.93,
+    0.94,
+    0.95,
+    0.951,
+    0.952,
+    0.953,
+    0.954,
+    0.955,
+    0.956,
+    0.957,
+    0.958,
+    0.959,
+    0.96,
+    0.961,
+    0.962,
+    0.963,
+    0.964,
+    0.965,
+    0.966,
+    0.967,
+    0.968,
+    0.969,
+    0.97,
+    0.971,
+    0.972,
+    0.973,
+    0.974,
+    0.975,
+    0.976,
+    0.977,
+    0.978,
+    0.979,
+    0.98,
+    0.981,
+    0.982,
+    0.983,
+    0.984,
+    0.985,
+    0.986,
+    0.987,
+    0.988,
+    0.989,
+    0.99,
+    0.9902,
+    0.9904,
+    0.9906,
+    0.9908,
+    0.991,
+    0.9912,
+    0.9914,
+    0.9916,
+    0.9918,
+    0.992,
+    0.9922,
+    0.9924,
+    0.9926,
+    0.9928,
+    0.993,
+    0.9932,
+    0.9934,
+    0.9936,
+    0.9938,
+    0.994,
+    0.9942,
+    0.9944,
+    0.9946,
+    0.9948,
+    0.995,
+    0.9952,
+    0.9954,
+    0.9956,
+    0.9958,
+    0.996,
+    0.9962,
+    0.9964,
+    0.9966,
+    0.9968,
+    0.997,
+    0.9972,
+    0.9974,
+    0.9976,
+    0.9978,
+    0.998,
+    0.9982,
+    0.9984,
+    0.9986,
+    0.9988,
+    0.999,
+    0.9995,
+    0.9999
+  ],
+  "extra_threshold": "exact validation preservation boundary; strict >",
+  "selection": "all validation floors; then highest Precision, F1, fewer outside episodes, simpler representation/window",
+  "validation": {
+    "minimum_tp": 10900,
+    "minimum_window_tp": [
+      8572,
+      2328
+    ],
+    "minimum_f1": 0.608275900555261,
+    "minimum_precision": 0.4392327530625403,
+    "minimum_ap": 0.6776908675844118,
+    "max_total_episodes": 121,
+    "max_pure_outside_episodes": 119,
+    "max_any_outside_episodes": 120,
+    "deadlines": [
+      "2020-04-18 00:23:59",
+      "2020-05-29 23:33:16"
+    ]
+  },
+  "test_audit_only": {
+    "minimum_tp": 18865,
+    "minimum_window_tp": [
+      17280,
+      1585
+    ],
+    "minimum_f1": 0.8094308454722932,
+    "minimum_precision": 0.681637519872814,
+    "minimum_ap": 0.6594151097887128,
+    "max_total_episodes": 453,
+    "max_pure_outside_episodes": 448,
+    "deadlines_delay_minutes": [
+      5.85,
+      0.0
+    ],
+    "max_any_outside_episodes": 449
+  },
+  "precision_goal": 0.9,
+  "stop": "8 new forest configurations, 99 score variants; no second test candidate",
+  "robustness": "selected fixed configuration seeds 0/1, fixed equivalent training quantile; diagnostic, no seed selection",
+  "test_status": "Previously examined test; exploratory. No new test parsing before freeze.",
+  "immutable_originals": true,
+  "point_adjustment": false
+}

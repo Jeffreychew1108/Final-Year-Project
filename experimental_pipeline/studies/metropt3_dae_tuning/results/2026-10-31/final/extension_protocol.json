@@ -1,0 +1,10 @@
+{
+  "registered": "During validation comparison, before evaluation of any new test candidate",
+  "evidence": "The 2 largest archived smoothed DAE validation outside-reference episodes accounted for 11646/13014 proxy FP. Oil temperature contributed 68.2% and 87.0% of total raw squared reconstruction error within the two episodes. The three largest channels in the two validation fault windows were pneumatic channels.",
+  "models": ["a3_n0.1_lr0.001", "instant_mse", "instant_huber", "context_mse", "context_huber"],
+  "scales": [[4,1],[16,1],[64,1],[64,64]],
+  "formula": "Multiply per-sensor monitor Q95 scale for oil temperature and motor current by the listed factors. Use existing group_log_mean score. Reconstruct all seven targets. Fit calibration from train monitor for each seed.",
+  "windows": [15,30,60],
+  "selection": "Pool declared primary grid and additional validation grid. Apply the original 31 October constraints. Nominate at most 2 distinct networks with highest eligible validation precision, F1 and lowest outside episodes. Repeat fixed settings on seeds 0 and 1; prefer highest qualifying nominee that also passes both validation repeats. Otherwise freeze the top eligible primary-seed candidate as experimental. No eligible candidate means retain control. Score only the single joint choice on the previously examined test period.",
+  "new_test_values_read": false
+}

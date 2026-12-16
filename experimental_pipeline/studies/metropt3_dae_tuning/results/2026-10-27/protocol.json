@@ -1,0 +1,243 @@
+{
+  "task": "Evaluate denoising autoencoder configurations on validation sequences",
+  "date": "2026-10-27",
+  "source_commit": "5fa22e1c000ef47d1caf92fa5fc803bfda4ee446",
+  "source_dir": "experimental_pipeline/studies/metropt3_dae_tuning/source",
+  "data_dir": "outputs/metropt3_preprocessing",
+  "baseline_id": "a3_n0.1_lr0.001",
+  "configs": [
+    {
+      "id": "a3_n0.05_lr0.001",
+      "encoder": [
+        16,
+        8
+      ],
+      "bottleneck": 3,
+      "noise_std": 0.05,
+      "learning_rate": 0.001
+    },
+    {
+      "id": "a3_n0.1_lr0.001",
+      "encoder": [
+        16,
+        8
+      ],
+      "bottleneck": 3,
+      "noise_std": 0.1,
+      "learning_rate": 0.001
+    },
+    {
+      "id": "a3_n0.2_lr0.001",
+      "encoder": [
+        16,
+        8
+      ],
+      "bottleneck": 3,
+      "noise_std": 0.2,
+      "learning_rate": 0.001
+    },
+    {
+      "id": "a3_n0.1_lr0.0003",
+      "encoder": [
+        16,
+        8
+      ],
+      "bottleneck": 3,
+      "noise_std": 0.1,
+      "learning_rate": 0.0003
+    },
+    {
+      "id": "a2_n0.05_lr0.001",
+      "encoder": [
+        16,
+        8
+      ],
+      "bottleneck": 2,
+      "noise_std": 0.05,
+      "learning_rate": 0.001
+    },
+    {
+      "id": "a2_n0.1_lr0.001",
+      "encoder": [
+        16,
+        8
+      ],
+      "bottleneck": 2,
+      "noise_std": 0.1,
+      "learning_rate": 0.001
+    },
+    {
+      "id": "a2_n0.2_lr0.001",
+      "encoder": [
+        16,
+        8
+      ],
+      "bottleneck": 2,
+      "noise_std": 0.2,
+      "learning_rate": 0.001
+    },
+    {
+      "id": "a2_n0.1_lr0.0003",
+      "encoder": [
+        16,
+        8
+      ],
+      "bottleneck": 2,
+      "noise_std": 0.1,
+      "learning_rate": 0.0003
+    },
+    {
+      "id": "wide4_n0.05_lr0.001",
+      "encoder": [
+        32,
+        16
+      ],
+      "bottleneck": 4,
+      "noise_std": 0.05,
+      "learning_rate": 0.001
+    },
+    {
+      "id": "wide4_n0.1_lr0.001",
+      "encoder": [
+        32,
+        16
+      ],
+      "bottleneck": 4,
+      "noise_std": 0.1,
+      "learning_rate": 0.001
+    },
+    {
+      "id": "wide4_n0.2_lr0.001",
+      "encoder": [
+        32,
+        16
+      ],
+      "bottleneck": 4,
+      "noise_std": 0.2,
+      "learning_rate": 0.001
+    },
+    {
+      "id": "wide4_n0.1_lr0.0003",
+      "encoder": [
+        32,
+        16
+      ],
+      "bottleneck": 4,
+      "noise_std": 0.1,
+      "learning_rate": 0.0003
+    }
+  ],
+  "framework": "Keras3 with PyTorch CPU backend; original baseline source unchanged",
+  "runtime": {
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "deterministic_algorithms": true
+  },
+  "training": {
+    "seed": 42,
+    "batch_size": 512,
+    "max_epochs": 50,
+    "patience": 5,
+    "min_delta": 0,
+    "monitor_fraction": 0.15,
+    "monitor": "chronological final15% of training rows, clean inputs and targets",
+    "target": "clean input; GaussianNoise only during fit",
+    "loss": "MSE",
+    "hidden_activation": "relu",
+    "latent_activation": "linear",
+    "output_activation": "linear",
+    "shuffle_fitted_rows": true,
+    "best_weights_restored": true
+  },
+  "input_sensors": [
+    "TP2",
+    "TP3",
+    "H1",
+    "DV_pressure",
+    "Reservoirs",
+    "Oil_temperature",
+    "Motor_current"
+  ],
+  "input_scaler": "unchanged scaler_parameters.json fitted on original chronological training rows",
+  "error_scores": [
+    "mse",
+    "scaled_mean",
+    "scaled_top2"
+  ],
+  "residual_scale": {
+    "fit_rows": "clean final15% training monitor only",
+    "quantile": 0.95,
+    "floor": 0.0001
+  },
+  "smoothing_minutes": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    15,
+    30
+  ],
+  "smoothing": "causal trailing median; reset on original segment or gap>20s; no future/backfill",
+  "threshold_quantiles": "same dense grid as tune_isolation_forest precision experiment;133 fixed quantiles .50 to .9999",
+  "original_baseline": "same source architecture/training; raw MSE and original source quantile-grid F1 selection",
+  "refined_baseline": "same source network; original positive-window grid[1,2,5,10,15,30] and original quantile-grid F1 selection",
+  "selection": "validation only; all scoring settings and models frozen before new test sensor parsing",
+  "high_recall_validation_floors": {
+    "tp": 10900,
+    "window_tp": [
+      8572,
+      2328
+    ],
+    "precision": 0.4392327530625403,
+    "f1": 0.608275900555261,
+    "ap": 0.6776908675844118,
+    "max_total_episodes": 120,
+    "max_pure_outside_episodes": 118,
+    "max_any_outside_episodes": 119,
+    "first_alert_deadlines": [
+      "2020-04-18 00:23:59",
+      "2020-05-29 23:33:16"
+    ]
+  },
+  "primary_target_precision": 0.9,
+  "high_recall_ranking": "eligible rows: highestPrecision,F1,feweroutsideepisodes,shorterwindow,smallerarchitecture",
+  "f1_track": "highestvalidationF1 withbothreferenceeventsdetected; thenPrecision,shorterwindow; explicitlyreportanyRecall/timingtradeoffvsIF",
+  "seed_stability_gate": {
+    "seeds": [
+      0,
+      1
+    ],
+    "configs": "up to2 distinct highest-ranked high-Recall networkconfigs plusF1winner ifdifferent; atmost3configs(6additionalfits)",
+    "fixed_settings": "retrainsamearchitecture/noise/lr; per-seed training calibration at the selected fixed error score/window/quantile; no seed/test selection",
+    "primary_gate": "all high-Recall validation floors pass in seed42 and0,1; otherwiselabelprimaryasunstableexploratory and retainIFrecommended",
+    "f1_gate": "reportrepeatvariability, no bestseedselection"
+  },
+  "test_tracks": [
+    "original_baseline",
+    "refined_baseline",
+    "high_recall_candidate_if_any",
+    "best_f1_candidate"
+  ],
+  "test_goals_audit_only": {
+    "tp": 18865,
+    "window_tp": [
+      17280,
+      1585
+    ],
+    "precision": 0.9,
+    "f1": 0.8094308454722932,
+    "ap": 0.6594151097887128,
+    "max_total_episodes": 452,
+    "max_pure_outside_episodes": 447,
+    "first_alert_delays_minutes": [
+      5.85,
+      0.0
+    ]
+  },
+  "unmet_target": "reporthonestly; do not dropRecall silently, relabel or adjust whole windows",
+  "test_status": "previously examined; exploratory; no independent generalisation claim",
+  "stop": "12primarynetworkfits plusatmost6fixedconfigurationseedrepeats; nopost-test model/cutoff tuning",
+  "integrity": "raw test bytes may be hashed; sensor values/predictions not parsed before final model/threshold freeze",
+  "prior_if_directory": "experimental_pipeline/studies/metropt3_if_tuning/results/2026-10-26-precision/final"
+}

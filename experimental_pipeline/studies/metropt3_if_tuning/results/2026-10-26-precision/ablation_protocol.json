@@ -1,0 +1,26 @@
+{
+  "amendment": "Bounded original-cycle feature-ablation extension, declared before any new test evaluation",
+  "selection_values": "train and validation only",
+  "reason": "Broad feature families have not improved preservation-feasible precision so far; validation diagnosis suggests duration and weak channels may dilute pressure/current signals. This is not based on new test values.",
+  "fits": 8,
+  "subsets": {
+    "no_duration23": "all original24 except duration_seconds",
+    "sensor_statistics20": "five original sensors x mean/std/min/max",
+    "pressure_current17": "TP2/TP3/DV_pressure/Motor_current x mean/std/min/max plus TP3_change",
+    "pressure_current_levels12": "four pressure/current sensors x mean/min/max"
+  },
+  "max_samples": [
+    256,
+    1024
+  ],
+  "n_estimators": 500,
+  "max_features": 1.0,
+  "seed": 42,
+  "max_bridged_gap_seconds": 120,
+  "trailing_median_minutes": 2,
+  "thresholds": "same predeclared dense train-score quantile grid",
+  "selection": "same validation TP>=10814/F1>=old/deadlines constraints; compare to original search winner; control fallback",
+  "stop_rule": "Stop after these eight additional fits; freeze all validation choices before new test evaluation",
+  "test_values_read": false,
+  "overfit_limit": "Feature subset design uses validation descriptions of two reference-window fragments; report exploratory comparison, not independent confirmation"
+}

@@ -1,0 +1,11 @@
+{
+  "default_detector": "combined_v3",
+  "policy_id": "v3",
+  "decision_rule": "IF ratio > 1 and DAE ratio > 1.02 and (IF ratio >= 1.12 or 30-minute median oil error share <= 40% or (continuous agreement >= 60 s and peak oil temperature within the last 60 minutes of this agreement >= 81.55 C)).",
+  "ui_pages": [
+    "Monitor",
+    "Alert investigation"
+  ],
+  "rationale": "Selected after retrospective comparison of all four reported events. V3 retained V2 validation flags and restored July coverage with three additional outside-window episodes in the later replay.",
+  "evidence": "../results/final_comparison/model_comparison.csv"
+}

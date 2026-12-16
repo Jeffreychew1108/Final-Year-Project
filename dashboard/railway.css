@@ -1,0 +1,496 @@
+/* The layout and palette can be selected independently. */
+:root:has(.metro-railway.metro-day) {
+    color-scheme: light;
+    --metro-canvas: #eff3f5;
+    --metro-surface: #ffffff;
+    --metro-ink: #182e3c;
+    --metro-muted: #495e6e;
+    --metro-line: #ccd7de;
+    --metro-rail-input: #f8fafb;
+    --metro-blue: #a43f19;
+    --metro-active: #fff1e8;
+    --metro-quiet: #167468;
+}
+/* Railway operations appearance. The original palette lives in theme.css. */
+:root:has(.metro-night) {
+    color-scheme: dark;
+    --metro-quiet: #72d3c6;
+    --metro-canvas: #0b1117;
+    --metro-surface: #17222c;
+    --metro-line: #2d3d4a;
+    --metro-ink: #eef4f8;
+    --metro-muted: #a9bac8;
+    --metro-blue: #ffa15d;
+    --metro-active: #392b24;
+    --metro-radius: 12px;
+    --metro-shadow: 0 12px 28px #0005;
+    --metro-rail-input: #141e27;
+    --metro-rail-hover: #273744;
+}
+
+:root:has(.metro-night) [data-testid="stSidebar"] {
+    background: #101820;
+}
+
+:root:has(.metro-night) .metro-mark {
+    background-color: #b9c6f4;
+    filter: hue-rotate(164deg) saturate(.72);
+}
+
+/* The diagonal lines give the main header a railway motif without masking data. */
+:root:has(.metro-night) .st-key-page_header {
+    background:
+        linear-gradient(108deg, #18252f 30%, #192b37e8 72%, #1a2431a0),
+        repeating-linear-gradient(124deg, #263a4a 0 25px, #435766 25px 26px, #263a4a 26px 36px);
+    border: 1px solid var(--metro-line);
+    border-radius: var(--metro-radius);
+    box-shadow: inset 3px 0 var(--metro-blue);
+    padding: clamp(1rem, 2.6vw, 2.2rem);
+}
+
+:root:has(.metro-night) .st-key-page_header h1 {
+    font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+    letter-spacing: -.045em;
+}
+
+:root:has(.metro-night) .metro-status {
+    background: #263744;
+    color: #dce7ef;
+    border: 1px solid #506171;
+}
+
+:root:has(.metro-night) .metro-status::before {
+    background: #72d3c6;
+}
+
+:root:has(.metro-night) .st-key-score_panel {
+    background: radial-gradient(ellipse at top right, #273d4b 0%, #17232d 47%, #141f28 100%);
+}
+
+:root:has(.metro-night) .st-key-kpi_episodes {
+    border-top: 2px solid var(--metro-blue);
+}
+
+:root:has(.metro-night) .st-key-kpi_episodes [data-testid="stMetricValue"] {
+    color: var(--metro-blue);
+}
+
+:root:has(.metro-night) .st-key-kpi_latest [data-testid="stMetricValue"] {
+    color: #72d3c6;
+}
+
+:root:has(.metro-night) :is(
+    [data-testid="stSidebar"],
+    [data-testid="stMain"],
+    [data-testid="stHeader"]
+) :is(p, summary, input, button) {
+    color: var(--metro-ink);
+}
+
+:root:has(.metro-night) :is(
+    [data-testid="stCaptionContainer"],
+    [data-testid="stMetricLabel"]
+) {
+    opacity: 1;
+}
+
+:root:has(.metro-night) :is([data-testid="stCaptionContainer"], [data-testid="stMetricLabel"]) p {
+    color: var(--metro-muted);
+}
+
+:root:has(.metro-night) :is(
+    [data-testid="stExpandSidebarButton"],
+    button[aria-label="Collapse sidebar"],
+    [data-testid="stSidebarCollapseButton"] button
+) {
+    color: var(--metro-ink);
+    background: var(--metro-rail-input);
+    border: 1px solid var(--metro-line);
+}
+
+/* Keep dark-mode buttons readable, including Streamlit's disabled actions. */
+:root:has(.metro-night.metro-railway) [data-testid="stMain"] [data-testid="stButton"] button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control-size);
+    padding: .45rem .75rem;
+    border: 1px solid var(--metro-line);
+    border-radius: var(--control-radius);
+    background: var(--metro-rail-input);
+    color: var(--metro-ink);
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+}
+
+:root:has(.metro-night.metro-railway) [data-testid="stMain"] [data-testid="stButton"] button p {
+    margin: 0;
+    color: inherit;
+    line-height: inherit;
+    overflow-wrap: anywhere;
+}
+
+:root:has(.metro-night.metro-railway) [data-testid="stMain"] [data-testid="stButton"] button:hover:not(:disabled) {
+    background: var(--metro-rail-hover);
+    border-color: var(--metro-blue);
+    color: var(--metro-ink);
+}
+
+:root:has(.metro-night.metro-railway) [data-testid="stMain"] [data-testid="stButton"] button:disabled {
+    background: #24313b;
+    border-color: #344653;
+    color: #8798a5;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+:root:has(.metro-night.metro-railway) [data-testid="stMain"] .st-key-sensor_cards button:is([kind="primary"], :hover, :focus-visible) {
+    border-color: #3975d0;
+    box-shadow: inset 0 0 0 1px #3975d0;
+    background: var(--metro-rail-input);
+}
+
+:root:has(.metro-night) [data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected] p {
+    color: var(--metro-blue);
+}
+
+:root:has(.metro-night) [data-testid="stRadioOption"] > span + div > div:first-child,
+:root:has(.metro-night) [data-testid="stCheckbox"] label > span + div {
+    background: #283b49;
+    border-color: #738492;
+}
+
+:root:has(.metro-night) [data-testid="stRadioOption"][data-selected] > span + div > div:first-child,
+:root:has(.metro-night) [data-testid="stCheckbox"] label[data-selected] > span + div {
+    background: #b6551c;
+    border-color: var(--metro-blue);
+}
+
+:root:has(.metro-night) :is(
+    [data-testid="stSelectbox"] [role="group"],
+    [data-testid="stMultiSelect"] div:has(> [data-testid="stMultiSelectTagsContainer"]),
+    [data-testid="stDateInputField"],
+    [data-testid="stTimeInputTimeDisplay"],
+    [data-testid="stExpander"] details
+) {
+    background: var(--metro-rail-input);
+    border: 1px solid var(--metro-line);
+    color: var(--metro-ink);
+}
+
+:root:has(.metro-night) :is([role="listbox"], [role="dialog"]:has([role="grid"])) {
+    background: var(--metro-surface);
+    color: var(--metro-ink);
+}
+
+:root:has(.metro-night) :is([role="option"], [role="gridcell"]) {
+    color: var(--metro-ink);
+}
+
+:root:has(.metro-night) :is([role="option"], [role="gridcell"]):is(:hover, [data-focused], [aria-selected="true"]) {
+    background: var(--metro-rail-hover);
+    color: var(--metro-ink);
+}
+
+:root:has(.metro-night) :is([role="dialog"]:has([role="grid"]), [role="tooltip"]) {
+    background: var(--metro-surface);
+    color: var(--metro-ink);
+    border-color: var(--metro-line);
+}
+
+:root:has(.metro-night) :is([role="dialog"]:has([role="grid"]), [role="tooltip"]) :is(button, p) {
+    color: var(--metro-ink);
+}
+
+:root:has(.metro-night) [data-testid="stTabs"] [role="tablist"] {
+    border-bottom-color: #516577;
+}
+
+:root:has(.metro-night) [data-testid="stTabs"] [role="tab"] {
+    background: var(--metro-rail-input);
+    border-radius: 6px 6px 0 0;
+}
+
+:root:has(.metro-night) [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+    background: var(--metro-active);
+    box-shadow: inset 0 -2px var(--metro-blue);
+}
+
+:root:has(.metro-night) [data-testid="stTabs"] [role="tab"][aria-selected="true"] p {
+    color: var(--metro-blue);
+}
+
+:root:has(.metro-night) :is([data-testid="stSidebar"], [data-testid="stMain"])
+    :is(button, input, summary, a[role="button"]):focus-visible {
+    outline: 2px solid var(--metro-blue);
+    outline-offset: 2px;
+}
+
+:root:has(.metro-night) [data-testid="stPlotlyChart"] .modebar {
+    background: #14202b;
+    border: 1px solid #405467;
+    border-radius: 6px;
+}
+
+:root:has(.metro-night) [data-testid="stPlotlyChart"] .modebar-btn path {
+    /* Plotly writes the fill on the SVG path itself. */
+    fill: #cbdbea !important;
+}
+
+:root:has(.metro-night) [data-testid="stPlotlyChart"] .modebar-btn:is(:hover, .active) path {
+    fill: var(--metro-blue) !important;
+}
+
+:root:has(.metro-night) [data-testid="stDownloadButton"] button {
+    border-color: var(--metro-line);
+    color: var(--metro-blue);
+}
+
+:root:has(.metro-night) [data-testid="stMultiSelectTagsContainer"] [data-tag] {
+    background: #244743;
+    color: #c5f8ed;
+}
+
+:root:has(.metro-night) [data-testid="stDataFrame"],
+:root:has(.metro-night) [data-testid="stDataFrame"] [role="toolbar"] {
+    background: var(--metro-rail-input);
+    border-color: var(--metro-line);
+}
+
+:root:has(.metro-night) [data-testid="stDataFrame"] :is(button, input) {
+    background: var(--metro-rail-input);
+    color: var(--metro-ink);
+    border-color: #516577;
+}
+
+:root:has(.metro-night) [data-testid="stDataFrame"] canvas {
+    /* Streamlit paints the grid independently of app CSS. Preserve the native grid and its controls. */
+    filter: invert(.91) hue-rotate(180deg);
+}
+
+:root:has(.metro-night) :is([data-testid="stAlert"], [data-testid="stJson"]) {
+    background: var(--metro-rail-input);
+    border: 1px solid var(--metro-line);
+    color: var(--metro-ink);
+}
+
+/* Show the design selector above the detector footer in short sidebars. */
+:root:has(.metro-night) [data-testid="stSidebar"] .st-key-sidebar_footer {
+    position: static;
+}
+
+@media (min-width: 500px) and (max-width: 768px) {
+    :root:has(.metro-night) .st-key-page_header > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+        flex-wrap: nowrap;
+    }
+
+    :root:has(.metro-night) .st-key-page_header [data-testid="stColumn"] {
+        width: auto;
+        flex: 1 1 auto;
+    }
+
+    :root:has(.metro-night) .st-key-page_header [data-testid="stColumn"]:last-child {
+        flex: 0 0 auto;
+    }
+}
+
+/* Keep navigation discoverable on touch screens and narrow workspaces. */
+[data-testid="stSidebar"][aria-expanded="true"] [data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebar"][data-collapsed="false"] [data-testid="stSidebarCollapseButton"] {
+    visibility: visible;
+}
+:root:has(.metro-night) :is([data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"]) [data-testid="stIconMaterial"] {
+    color: var(--metro-ink);
+}
+
+/* Shared railway layout and type scale for monitoring and investigation pages. */
+:root:has(.metro-railway) {
+    --panel-space: 12px;
+    --section-type: 1rem;
+    --label-type: var(--control-text);
+    --value-type: clamp(1.05rem, .91rem + .56vw, 1.35rem);
+    --metro-radius: 9px;
+}
+:root:has(.metro-railway) [data-testid="stMainBlockContainer"] {
+    padding: 3.1rem clamp(.75rem, 2vw, 2rem) 1.5rem;
+}
+:root:has(.metro-railway) [data-testid="stMain"] [data-testid="stVerticalBlock"] { gap: .5rem; }
+:root:has(.metro-railway) [data-testid="stMain"] :is(.st-key-equipment_panel,.st-key-asset_overview,.st-key-readings_panel,
+    .st-key-score_panel,.st-key-episode_panel,.st-key-episode_picker,
+    .st-key-evidence_sensors,.st-key-evidence_observations,.st-key-detail_trends,.st-key-page_header) {
+    padding: var(--panel-space);
+    background: var(--metro-surface);
+    border: 1px solid var(--metro-line);
+    border-radius: var(--metro-radius);
+    box-shadow: none;
+}
+:root:has(.metro-railway) [data-testid="stMain"] :is(h2,h3,h4,.asset-name) {
+    font: 650 var(--section-type)/1.35 var(--metro-font);
+    letter-spacing: -.015em;
+    padding: 0;
+    margin: 0;
+    color: var(--metro-ink);
+}
+:root:has(.metro-railway) [data-testid="stMain"] :is(.st-key-page_header h1,.asset-state) {
+    font: 700 1.4rem/1.2 var(--metro-font);
+    letter-spacing: -.025em;
+    padding: 0;
+    margin: .1rem 0;
+}
+:root:has(.metro-railway) [data-testid="stMain"] :is([data-testid="stMetricLabel"] p,
+    [data-testid="stCaptionContainer"] p,[data-testid="stWidgetLabel"] p,.asset-time,.run-key) {
+    font: 500 var(--label-type)/1.4 var(--metro-font);
+    letter-spacing: normal;
+}
+:root:has(.metro-railway) [data-testid="stMain"] [data-testid="stMetricValue"] {
+    font: 650 var(--value-type)/1.25 var(--metro-font);
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+}
+.asset-state.alert { color: var(--metro-blue); }
+.asset-state.quiet { color: var(--metro-quiet); }
+.asset-time, .run-key { color: var(--metro-muted); }
+.run-key { display: flex; flex-wrap: wrap; gap: .7rem; }
+.run-key span::before { content: ''; display: inline-block; width: .7rem; height: .45rem; border-radius: 2px; margin-right: .3rem; vertical-align: middle; }
+.run-alert::before { background: var(--metro-blue); }
+.run-quiet::before { background: var(--metro-quiet); }
+.run-gap::before { height: 0; border-top: 2px dotted #71808c; }
+.st-key-inspect_latest button { background: var(--metro-active); border-color: #925f36; }
+.st-key-status_strip,.st-key-inspection_snapshot { border-bottom: 1px solid var(--metro-line); padding-bottom: .5rem; }
+.st-key-inspection_snapshot { border-bottom: 0; border-top: 1px solid var(--metro-line); padding: .5rem 0 0; }
+.st-key-timeline_heading { align-items: center; }
+.st-key-asset_overview .st-key-timeline_heading .stElementContainer:has(.st-key-inspect_latest) { margin-left: auto; }
+:is(.st-key-status_strip,.st-key-inspection_snapshot,.st-key-sensor_snapshot) [data-testid="stHorizontalBlock"] {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5rem;
+}
+:is(.st-key-inspection_charts,.st-key-inspection_controls,.st-key-period_charts) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem;
+}
+:is(.st-key-status_strip,.st-key-inspection_snapshot,.st-key-sensor_snapshot,.st-key-inspection_charts,.st-key-inspection_controls,.st-key-period_charts) [data-testid="stColumn"] {
+    min-width: 0; width: 100%;
+}
+@container dashboard (min-width: 980px) {
+    .st-key-inspection_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { grid-template-columns: .8fr 1fr 1fr; align-items: center; }
+    .st-key-status_strip { display: grid; grid-template-columns: minmax(220px,.75fr) 2fr; align-items: center; }
+}
+@container dashboard (max-width: 900px) {
+    .st-key-period_charts > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { grid-template-columns: 1fr; }
+}
+@container dashboard (max-width: 599px) {
+    .st-key-inspection_charts > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { grid-template-columns: 1fr; }
+    :is(.st-key-status_strip,.st-key-inspection_snapshot,.st-key-sensor_snapshot) [data-testid="stHorizontalBlock"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container dashboard (min-width: 38.01rem) {
+    .st-key-filter_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: end;
+    }
+    .st-key-filter_controls [data-testid="stColumn"] { min-width: 0; width: 100%; }
+}
+
+:root:has(.metro-railway) [data-testid="stExpandSidebarButton"] {
+    width: auto;
+    padding-inline: .45rem .65rem;
+    gap: .25rem;
+}
+:root:has(.metro-railway) [data-testid="stExpandSidebarButton"]::after {
+    content: "Menu";
+    font: 600 .82rem var(--metro-font);
+}
+
+:root:has(.metro-night.metro-railway) [data-testid="stExpandSidebarButton"] {
+    top: .35rem;
+    left: .65rem;
+    min-height: 2rem;
+    padding-block: .15rem;
+}
+
+@container dashboard (max-width: 979px) {
+    .st-key-inspection_controls [data-testid="stColumn"]:first-child { grid-column: 1 / -1; }
+}
+:root:has(.metro-railway) [data-testid="stPlotlyChart"]:not(:hover):not(:focus-within) .modebar {
+    background: transparent;
+    border-color: transparent;
+}
+
+:root:has(.metro-railway) .st-key-filter_controls [data-testid="stSelectbox"] div:has(> input[role="combobox"]) {
+    border-radius: var(--control-radius);
+    background: var(--metro-rail-input);
+}
+
+.st-key-appearance_bar { min-height: 2rem; }
+.st-key-night_mode label { padding: .25rem .65rem; border: 1px solid var(--metro-line); border-radius: 999px; background: var(--metro-surface); }
+.st-key-night_mode label p { color: var(--metro-ink); font-weight: 600; }
+:root:has(.metro-railway.metro-day) [data-testid="stPlotlyChart"] .modebar-btn path { fill: #475e70 !important; }
+:root:has(.metro-railway.metro-day) [data-testid="stPlotlyChart"] .modebar-btn:is(:hover,.active) path { fill: var(--metro-blue) !important; }
+:root:has(.metro-railway.metro-day) [data-testid="stSelectbox"] [role="group"] { background: var(--metro-rail-input); border: 1px solid var(--metro-line); color: var(--metro-ink); }
+:root:has(.metro-railway.metro-day) .metro-status { color: #245a55; background: #e2f3ef; }
+:root:has(.metro-railway.metro-day) .metro-status::before { background: var(--metro-quiet); }
+
+:root:has(.metro-railway.metro-day) [data-testid="stCaptionContainer"] {
+    opacity: 1;
+}
+:root:has(.metro-railway.metro-day) [data-testid="stCaptionContainer"] p {
+    color: var(--metro-muted);
+}
+:root:has(.metro-day) [data-testid="stCheckbox"] label:not([data-selected]) > span + div {
+    border-color: #798d9a;
+}
+
+@container dashboard (max-width: 30rem) {
+    .st-key-inspection_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+.st-key-asset_overview .asset-summary {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .8rem;
+}
+.st-key-asset_overview .asset-time { margin-inline-start: auto; }
+.st-key-sensor_cards [data-testid="stHorizontalBlock"] {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5rem;
+}
+.st-key-sensor_cards [data-testid="stColumn"] { width: 100%; min-width: 0; }
+.st-key-sensor_cards button {
+    display: flex; justify-content: flex-start; align-items: flex-end; width: 100%;
+    min-height: 4.15rem; height: 100%; padding: .45rem .65rem;
+    text-align: left; border: 1px solid var(--metro-line); background: var(--metro-rail-input);
+}
+.st-key-sensor_cards button p { text-align: left; color: var(--metro-muted); }
+.st-key-sensor_cards button strong {
+    font-size: var(--value-type); font-variant-numeric: tabular-nums; color: var(--metro-ink);
+}
+.st-key-sensor_cards button:is([kind="primary"],:hover,:focus-visible) {
+    border-color: #3975d0; box-shadow: inset 0 0 0 1px #3975d0; background: var(--metro-rail-input);
+}
+.episode-track {
+    position: relative; height: 2.2rem; margin: .1rem .25rem 0;
+}
+.episode-track::before {
+    content: ""; position: absolute; top: 50%; inset-inline: 0; border-top: 2px dotted #71808c;
+}
+.episode-track .episode-run {
+    position: absolute; top: 50%; transform: translateY(-50%); height: .95rem;
+    min-width: 2px; padding: 0; border: none; border-radius: 2px; cursor: pointer;
+}
+.episode-run.quiet { background: var(--metro-quiet); }
+.episode-run.alarm { background: var(--metro-blue); }
+.episode-run:is(:focus-visible,:hover,[aria-pressed="true"]) {
+    outline: 2px solid var(--metro-ink); outline-offset: 2px; z-index: 1;
+}
+.episode-axis { display: flex; justify-content: space-between; color: var(--metro-muted); font-size: .76rem; }
+.st-key-period_charts [data-testid="stColumn"] { display: flex; align-items: stretch; }
+@container dashboard (min-width: 630px) {
+    .st-key-period_charts > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+        display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch;
+    }
+}
+@container dashboard (max-width: 599px) {
+    .st-key-sensor_cards [data-testid="stHorizontalBlock"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .st-key-asset_overview .asset-time { flex-basis: 100%; }
+}
+
+.st-key-sensor_cards [data-testid="stHorizontalBlock"] { grid-auto-rows: 1fr; align-items: stretch; }
+.st-key-sensor_cards :is([data-testid="stVerticalBlock"],[data-testid="stElementContainer"],[data-testid="stButton"]) { height: 100%; }
+.st-key-sensor_cards [data-testid="stButton"] button { height: 100%; align-items: flex-end; justify-content: flex-start; }
+.st-key-sensor_cards [data-testid="stButton"] button p { width: 100%; text-align: left; }

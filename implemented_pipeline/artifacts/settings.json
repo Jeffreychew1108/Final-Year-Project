@@ -1,0 +1,30 @@
+{
+  "cutoffs": {
+    "IF": 0.6235668412578573,
+    "DAE": 0.025577511020693625,
+    "fixed": 5.25
+  },
+  "cycle_gap_seconds": 120,
+  "forest_features": [
+    "TP2_mean",
+    "TP2_std",
+    "TP2_min",
+    "TP2_max",
+    "TP3_mean",
+    "TP3_std",
+    "TP3_min",
+    "TP3_max",
+    "DV_pressure_mean",
+    "DV_pressure_std",
+    "DV_pressure_min",
+    "DV_pressure_max",
+    "Oil_temperature_mean",
+    "Oil_temperature_std",
+    "Oil_temperature_min",
+    "Oil_temperature_max",
+    "Motor_current_mean",
+    "Motor_current_std",
+    "Motor_current_min",
+    "Motor_current_max"
+  ]
+}

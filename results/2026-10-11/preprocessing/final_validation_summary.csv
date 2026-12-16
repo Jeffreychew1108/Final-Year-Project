@@ -1,0 +1,31 @@
+Check,Passed,Detail
+Row count preserved,True,1516948
+Original sensor values preserved,True,"All 15 channels, all rows"
+No missing values in prepared data,True,0
+Unique strictly increasing timestamps,True,All rows checked
+Digital states remain binary,True,8 channels
+Cycle IDs never bridge gaps,True,Every cycle belongs to one segment
+State episodes never bridge gaps,True,Every episode belongs to one segment
+Exactly seven standardised model inputs,True,"TP2_standardised, TP3_standardised, H1_standardised, DV_pressure_standardised, Reservoirs_standardised, Oil_temperature_standardised, Motor_current_standardised"
+Scaler fitted on train rows only,True,562564.0
+Training standardised mean is zero,True,Tolerance 1e-6
+Training standardised population std is one,True,Tolerance 1e-6
+Temporal splits cover all rows,True,1516948
+IR count: observations,True,Actual=1516948; expected=1516948
+IR count: gaps_over_20_seconds,True,Actual=351; expected=351
+IR count: segments,True,Actual=352; expected=352
+IR count: operating_cycles,True,Actual=17255; expected=17255
+IR count: state_episodes,True,Actual=78551; expected=78551
+IR count: reference_rows,True,Actual=29960; expected=29960
+IR count: train_rows,True,Actual=562564; expected=562564
+IR count: validation_rows,True,Actual=294268; expected=294268
+IR count: test_rows,True,Actual=660116; expected=660116
+IR count: train_reference_rows,True,Actual=0; expected=0
+IR count: validation_reference_rows,True,Actual=11023; expected=11023
+IR count: test_reference_rows,True,Actual=18937; expected=18937
+Saved full CSV round trip,True,"1,516,948 rows, all 38 columns"
+Saved train CSV round trip,True,"562,564 rows, all 38 columns"
+Saved validation CSV round trip,True,"294,268 rows, all 38 columns"
+Saved test CSV round trip,True,"660,116 rows, all 38 columns"
+Reloaded scaler reproduces all scores,True,"All rows, seven columns"
+Original source file unchanged,True,db30ccb4ea402e3c8bf2c99db06e288d4f2a772f6928f9dbe26a920d69793e24

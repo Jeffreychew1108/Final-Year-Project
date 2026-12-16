@@ -1,0 +1,21 @@
+# Local data, environments and generated large artifacts
+data/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+*.csv.gz
+*.pkl
+*.zip
+*.log
+*.tmp
+results/latest/
+
+.venv-dashboard/
+experimental_pipeline/diagnostics/matplotlib_cache/
+/outputs/
+*.sqlite

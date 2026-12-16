@@ -1,0 +1,13 @@
+{
+  "purpose": "Maximize standalone DAE validation precision while preserving the current smoothed DAE's recall, per-event coverage, deadlines, F1, accuracy, specificity, AP, trapezoidal PR area and episode counts. Audit 90% separately.",
+  "primary_seed": 42,
+  "networks": ["all 12 archived primary DAE configurations", "instant_mse", "instant_huber", "context_mse", "context_huber"],
+  "new_fit": "Same 7 standardized sensor targets. Hidden sizes 16/8/3/8/16. Context adds right-closed trailing 2-minute sensor means to the input. Context resets per split, segment or gap >20s. Gaussian noise SD 0.1 plus 10% masking per sensor (shared between current and context). MSE or Huber delta 0.5, Adam 0.001, batch 2048, max 35 epochs, patience 5, restore lowest clean loss on last 15% training rows. Only first 85% get gradient updates.",
+  "scores": ["mse", "mae", "group_log_mean", "group_log_second", "group_log_geo", "group_log_max"],
+  "calibration": "Group scores use log1p(squared residual / per-sensor q95 final training-monitor residual floored at 1e-4). Groups are five pneumatic pressures, oil temperature and motor current. Aggregate the 3 group errors by mean, median, geometric mean of 1+error minus 1, or maximum.",
+  "median_minutes": [5, 15, 30, 60],
+  "train_cutoff_quantiles": "0.90 to 0.99 inclusive in 0.001 steps; 0.9905 to 0.9995 inclusive in 0.0005 steps; 0.9999. Strict score > cutoff.",
+  "selection": "Require strict precision increase and all validation floors measured from the archived smoothed DAE. For each network keep its highest eligible precision then F1, fewer outside episodes, shorter window. Shortlist at most two distinct networks. Choose the first passing all fixed-setting validation floors also for seeds 0 and 1; otherwise keep the seed42 validation leader as an explicitly exploratory challenger. If none is eligible, retain the control and do not score a new challenger on test.",
+  "audit": "Evaluate only the one frozen challenger and its fixed-setting seeds. Compare on each split to the archived primary DAE. Classify robust improvement only if strict precision gain and all floors hold in primary and repeat runs on validation and test. No second test candidate. Prior test was examined and labels are reported reference windows.",
+  "fallback_summary": "Report best validation F1 and its recall/precision as a diagnostic, never select it on test."
+}

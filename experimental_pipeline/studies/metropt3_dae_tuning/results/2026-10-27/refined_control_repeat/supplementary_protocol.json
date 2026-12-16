@@ -1,0 +1,70 @@
+{
+  "status": "post-evaluation diagnostic supplement only",
+  "primary_test_was_already_evaluated": true,
+  "predeclared_robustness_gate": false,
+  "hyperparameter_search": false,
+  "model_promotion": false,
+  "best_seed_selection": false,
+  "settings": {
+    "config_id": "a3_n0.1_lr0.001",
+    "kind": "mse",
+    "window_minutes": 30,
+    "training_quantile": 0.99,
+    "seeds": [
+      0,
+      1
+    ]
+  },
+  "architecture": [
+    7,
+    16,
+    8,
+    3,
+    8,
+    16,
+    7
+  ],
+  "gaussian_noise_std": 0.1,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "training": {
+    "seed": 42,
+    "batch_size": 512,
+    "max_epochs": 50,
+    "patience": 5,
+    "min_delta": 0,
+    "monitor_fraction": 0.15,
+    "monitor": "chronological final15% of training rows, clean inputs and targets",
+    "target": "clean input; GaussianNoise only during fit",
+    "loss": "MSE",
+    "hidden_activation": "relu",
+    "latent_activation": "linear",
+    "output_activation": "linear",
+    "shuffle_fitted_rows": true,
+    "best_weights_restored": true
+  },
+  "fitting": "Unmodified original source.fit_autoencoder; same train-only clean chronological last15% monitor",
+  "threshold": "Per-seed np.quantile(causal_30minute_median(training_raw_MSE), .99)",
+  "primary_seed42": "Existing refined_baseline metrics/events read only; no refit or re-inference",
+  "seeds": [
+    0,
+    1
+  ],
+  "parent": {
+    "frozen_manifest_sha256": "17cdb75e261ab6df596390c638f66334c61d5a3d9720b211a92fdbd0dc0a5829",
+    "evaluation_manifest_sha256": "35e3e0681070d28c9c385937807b90de190f5bc422d977da8e024a15db462534"
+  },
+  "gated_artifact_sha256": {
+    "work/check_dae_refined_stability.py": "e8ceecb3ebf48ce99a90ae26666207b98e787ed20e0cf139411b0f4986fa3556",
+    "outputs/metropt3_dae_tuning/results/2026-10-27/selection.json": "91a6817ef18b64439d68f6e55373ccc84161a49d6e70ee9850e810d524af34ad",
+    "outputs/metropt3_dae_tuning/results/2026-10-27/evaluation_summary.json": "b0ce9018ce79fe2844e91e475d24052b680aba3dbf47cdbb5ae56b79ee44d3f9",
+    "outputs/metropt3_dae_tuning/results/2026-10-27/protocol.json": "fc9bc48d24fe2fb56e5fe16199214457a090051bb9d8770840aa7ecb8d21346e",
+    "outputs/metropt3_dae_tuning/dae_model.py": "86b12fb2e7bd9673ad1880c7f61f1369f15aa2160771d9c5c66781de4592c4b2",
+    "outputs/metropt3_dae_tuning/dae_selection.py": "8ba5888d68bbdc27afefc9e7f027693644b2b02f2e0962dce61a4cdc7a7e28b4",
+    "outputs/metropt3_dae_tuning/tune_dae.py": "33ef3b1a298eb1b8b1a93358749178a829e452cbdb61a6e1151a3bfa4ffb351d"
+  },
+  "primary_frozen_manifest_valid_before_fits": true,
+  "parent_evaluation_manifest_valid_before_fits": true,
+  "interpretation": "Report every requested seed and all ranges. Do not promote a favourable test seed or change primary selection.",
+  "created_at": "2026-10-27T09:22:50.970498+00:00"
+}

@@ -1,0 +1,30 @@
+Check,Passed,Detail
+Frozen model unchanged during test evaluation,True,3431a07039597116fb2a027f1b3fb9bcab5e698089f00d2caa1a4415ae44a550
+Only seven raw analogue sensors are model inputs,True,"['TP2', 'TP3', 'H1', 'DV_pressure', 'Reservoirs', 'Oil_temperature', 'Motor_current']"
+Model settings selected using validation only,True,5.25
+Training statistics match preprocessing scaler,True,Same seven sensors and training rows
+Correct training sample count,True,562564
+train row counts preserved,True,562564
+train saved predictions match all rows,True,All 11 columns
+train reloaded model reproduces scores,True,562564
+train scoring ignores reference labels,True,Reference flag inverted; scores unchanged
+train confusion counts sum to rows,True,562564
+train input file unchanged,True,fd65861d55e561dfee7505fc813baf45c76f88920247ee8871fbd5d6042df9a2
+train input matches verified preprocessing manifest,True,SHA-256 matches prior exported data
+validation row counts preserved,True,294268
+validation saved predictions match all rows,True,All 11 columns
+validation reloaded model reproduces scores,True,294268
+validation scoring ignores reference labels,True,Reference flag inverted; scores unchanged
+validation confusion counts sum to rows,True,294268
+validation input file unchanged,True,6c7f57dbaa9ff51d35620eb4562c837fb3291705ad3fbda177df266032952413
+validation input matches verified preprocessing manifest,True,SHA-256 matches prior exported data
+test row counts preserved,True,660116
+test saved predictions match all rows,True,All 11 columns
+test reloaded model reproduces scores,True,660116
+test scoring ignores reference labels,True,Reference flag inverted; scores unchanged
+test confusion counts sum to rows,True,660116
+test input file unchanged,True,e600098c340dc98c6bc45e6acf478ec4006ded6d7a437956ed6fcccba5625d17
+test input matches verified preprocessing manifest,True,SHA-256 matches prior exported data
+Four reference events evaluated once,True,4
+Two held-out reference events evaluated,True,Failure 3 and Failure 4
+Timestamp recall uses original point flags,True,No whole-window positive replacement

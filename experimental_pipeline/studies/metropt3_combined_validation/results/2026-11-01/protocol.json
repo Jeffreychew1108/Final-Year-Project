@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-01",
+  "purpose": "Validate IF+DAE score fusion from the FYP investigation report.",
+  "components": "Retained20-feature running-cycle IF with2-minute scoremedian and original7-sensor DAE with30-minute scoremedian. Frozen original network/forest settings, no newfits.",
+  "primary": [42,42],
+  "seeds": [42,0,1],
+  "repeat_pairs": "All9Cartesian IF/DAE seed combinations. These use the same data and are component-sensitivity checks.",
+  "normalizations": ["ratio","ecdf"],
+  "ratio": "Nonnegative anomaly score divided by its own frozen component training-quantile cutoff, IF.974/DAE.99. Relative anomaly magnitude, not a probability.",
+  "ecdf": "Count(training_score <= current_score)/(n_train+1). Right ties. Values beyond the training maximum saturate at n_train/(n_train+1).",
+  "fusion_rules": ["minimum","maximum","if_weight_0.25","if_weight_0.50","if_weight_0.75","geometric_mean","harmonic_mean"],
+  "numeric_contract": "float64 for normalization, calibration and fusion. Components reproduce their original inference arithmetic. No extra fusion smoothing.",
+  "threshold_grid": "111fixed training quantiles from tune_dae_max.QUANTILES; ratio minimum/maximum also include fixedcut1 for exactAND/OR controls.",
+  "primary_validation_gate": "Strict composite dominance. Precision must exceed both individuals. TotalTP, each observed fault-windowTP, F1, accuracy, specificity, AP and trapezoidal PR area must match or improve the betterindividual value. Firstalerts no later than earliestindividualalert. Total/pureoutside/anyoutside episodecounts no larger than smallerindividualcount.",
+  "selection": "Primary42/42 validation only. Shortlist highestPrecision,F1,feweroutsideepisodes row in each normalizationfamily ifeligible. Repeat frozenrule/quantile on all9pairs using eachpair's own trainnormalization and fused trainingquantile. PreferhighestprimaryPrecision candidate passing compositegate onall9, else retain highesteligibleprimary as explicitly exploratory challenger. Ifnoeligibleprimary, no newfusionchallenger.",
+  "controls": "Predeclared ratio-minimum cut1 exactlyAND, ratio-maximum cut1 exactlyOR, plusbothindividualcomponents. Alwaysreportcontrolsacrossall9pairs withcontinuous fused AP. Controls are comparisonrules regardlessofqualification.",
+  "test": "Freeze components, normalizations, fusion, trainingq/cutoff, sources and validationselection before any newtestsensor parsing. Evaluate one selectedchallenger ifany andpredeclaredcontrols once onpreviouslyexaminedtest. RecordindividualIF andDAE preservation separately aswellascompositegate. Neverselectanotherfusion/group/cutoffaftertest.",
+  "data_contract": "Same original row timestamps and reference labels. RunningIF features known at each observation, DAE clean feedforwarderror known at each observation. All histories trailing, originalsegments and relevant gaprules. No pointadjustment, backfill, datefeatures or rowremoval.",
+  "target_precision": 0.90,
+  "limitations": "Reportedfaultwindowsareincompleteproxylabels. Onlytwofaults in each validation/testsplit. Testwaspreviouslyexamined, includingAND/OR. Ninepairs donotaddindependentfaults. Combinationimprovement is an empirical question."
+}
